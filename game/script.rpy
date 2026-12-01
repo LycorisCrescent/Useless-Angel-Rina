@@ -20,9 +20,10 @@ init python:
             self.assertion = assertion #affects endings, especially for Kuro and Amadeus
 
     class Companion:
-        def __init__(self, name, who_color):
+        def __init__(self, name, who_color, friendship):
             self.c = Character(name, who_color=who_color)
             self.name = name
+            self.friendship = friendship #Cato behaviour in Amadeus' route determined by this
 
     
 
@@ -48,15 +49,16 @@ label start:
     $ A = Love_Interest("Amadeus", "#02722d", 6, 7, 0)
     $ K = Love_Interest("Kuro", "#530363", 7, 5, 4)
     $ Ra = Love_Interest("Raphael", "#f4b507", 0, 7, 0)
-    $ C = Companion("Cato", "#bde2fb")
+    $ C = Companion("Cato", "#bde2fb", 0)
 
     define Narrator = Character(None, what_italic=True)
     default Raphael_Route_Unlocked = False #set to true when the player has completed the game or entered a password 
     default Kuro_Love_Status = False #sets if Kuro falls for Rina in the common route, will affect all routes
     default Yamato_Hangout1 = False #sets if choose to hangout with Yamato in Chapter 2
     default Kuro_Hangout1 = False #sets if choose to hangout with Kuro in Chapter 2
+    default SFW_Mode = True #changes content to be cleaner, does not change the darker tone
 
-label Chapter1_Scene1:
+label Chapter1_Scene1: #intro scene with Raphael
     scene clinic
     show rina at left
     show raphael at right
@@ -98,7 +100,7 @@ label Chapter1_Scene1:
     "Great. Two powerhouse bloodlines. No, she had been prepared for the worst. She needed to do this."
     Ri.c "I'll try to steer clear of him. But I need to watch the Kurona clan fall."
     "It was the only way to honour Roziel."
-label Chapter1_Scene2:
+label Chapter1_Scene2: #squad introduction
     scene heaven with fade
     show rina at left
     "Heaven's army was split into many squads. How many exactly, Rina wasn't quite sure."
@@ -140,7 +142,7 @@ label Chapter1_Scene2:
     hide uriel
     "How many of these faces would she see in the clinic later? She hid her shaking fist. It wasn't the time to be scared. She had talked her way into this. The last thing she wanted was to hear Raphael's 'I told you so'."
     "Through the portal, Heaven's army descended."
-label Chapter1_Scene3: 
+label Chapter1_Scene3: #Alter World introduction
     scene alter_world
     "Every time they entered the Alter World, they were greeted by a different sight."
     "The unforgiving dimension was parallel with Earth, yet destroyed any sense of logic. The last time, she had been met with a crimson sky, soon covered by that same colour."
@@ -253,7 +255,7 @@ label Chapter1_Scene3:
     "The shrouded figure lunged out at her and Ariel blocked his strike, warding him away with a flame-powered slash. Rina shoved past the enemy, her wings clumsily testing the air before finding lift." 
     "It wouldn't do any good if she couldn't find her way back later. She struck another demon going for her with her foot, pulling their sword from their loosened grip then swiping at her own shoulder, allowing her blood to taint the earth. Her own magic branded the grass, searing through the soil."
     "She needed to find Uriel. Sword in hand, she broke through to the next terrain."
-label Chapter1_Scene4:
+label Chapter1_Scene4: #Amadeus introduction
     scene tundra with fade
     show rina at left
     "Rina soon found herself back in that snowy wonderland, however it was threatening to melt away from the sheer heat of her anxiety manifesting."
@@ -319,7 +321,7 @@ label Chapter1_Scene4:
     "If that silence lingered for too long, she would suffocate."
     Ri.c "Uh... Hey."
     "???" "Hm?"
-menu:
+menu: #first Amadeus choice
     "How did the demons trespass elven territory anyway?":
         jump Chapter1_Choice1_a
     "How are you still alive?":
@@ -394,7 +396,7 @@ label Chapter1_Choice1_c:
     "That aura ahead of hers was far stronger than her own, but she soon realised it wasn't alone."
     jump Chapter1_Scene5
 
-label Chapter1_Scene5:
+label Chapter1_Scene5: #Squad shenanigans + storming Kuro's territory
     scene alter_world with fade
     show rina at left
     show amadeus dewinged at slightleft
@@ -488,7 +490,8 @@ label Chapter1_Scene5:
     "It was a risky maneuver but successful, her vision clouded by the aftermath. She could hear her fellow soldiers continuing to battle but some far less confident, just as disoriented as she was. She needed to clear the air, she couldn't fight like this!"
     "As she raised her arms to cast another fireball, another scent clogged her remaining senses. That sweet smell had returned, somehow both nostalgic and frightening. Before she could turn around to see, a hand was already dragging her out of the fog, her squeal muffled as another hand clamped over her mouth."
     "Did she imagine Lumia calling out her name? The swing of a sword came close to her but whoever had a hold on her was fast."
-    "Before she knew it, she was pulled into the snowy wilderness."
+    "Before she knew it, she was pulled into the snowy wilderness."  
+label Chapter1_Scene6: #Yamato and Kuro introduction
     scene snowy_forest with fade
     show rina at left
     "Her abductor's nails shed her blood onto the glazed over grass, she could pick up her own scent mixing into that sweet apple aroma. When they were sufficently far enough from the battle, they finally released her allowing her to gasp into the air. Would her peers hear her if she screamed for help?"
@@ -605,7 +608,7 @@ label Chapter1_Scene5:
     "She didn't resist as he dragged her to the feet and through the unforgiving blizzard. Where she was going, it was going to be so much hotter."
     return
 
-label Chapter2_Scene1:
+label Chapter2_Scene1: #Rina enters Hell
     scene hell with fade
     "The trek to Kuro's true home had been painful. Strangely enough, it was more psychologically so than physically."
     "She had never stepped into Hell, such a place was not one where angels willingly went. Being taken hostage was a common fear amongst Heaven's soldiers, Ariel had always boasted about his rescue efforts. She hoped he would rescue her too."
@@ -714,7 +717,7 @@ label Chapter2_Scene1:
     "This was not how she wanted to get herself involved in the Kurona clan's business. Why was she so stupid to think she could do anything by herself?"
     "She should have never gone off alone, she should have never let herself get tricked by that cruel man who called himself an elf. Was it really a blessing that Kuro had taken her away instead? What would Amadeus have done to her?"
     "Her body shivered and she curled up as best as she could in her forced position. If only her magic didn't fizzle out under the smallest amount of stress. All she could do now was pray that someone saved her." 
-label Chapter2_Scene2:
+label Chapter2_Scene2: #Rina's dream during captivity
     scene clinic with fade
     "At least she was safe in her dreams."
     "The clinic still smelt of blood, but at least the poor souls here were well taken care of. She lifted her heavy head off the hospital bed, her vision blurry as she peered around. She was in Raphael's office, every little knick-knack a strange source of comfort. The blanket around her chest slipped down, the sight of bandages greeting her."
@@ -736,7 +739,7 @@ label Chapter2_Scene2:
     "Time passed in the outside world, if she waited long enough maybe this would all be over. She perched on the arm rest of the chair, her memory's figment of Raphael didn't budge. Instead he remained resting so peacefully, his wings folded over him like a blanket. The lower set of wings gently tapped her with each slumbering motion." 
     "Bunkering down beside him, she curled up underneath them."
     "In Dreamland, she could seek a comfort she could never ask for in reality. It was the only thing stopping her from weeping as she awaited the coming day."
-label Chapter2_Scene3:
+label Chapter2_Scene3: #Captivity
     scene cell with fade
     show rina at left
     "The candlelight was back when she found herself jossled awake."
@@ -771,7 +774,7 @@ label Chapter2_Scene3:
     "She had heard that from Ariel, too. She remembered his peeved rant about the last time he had tried to break in with a squad. Lumia had ended up apparently oogling one of the lady gatekeepers, who had proceeded to kick their asses back to Heaven. His poor wife."
     Ri.c "I've heard."
     K.c "Well, thanks for the angelic history level, I'll be off to send your angel friends a ransom scroll. I've already called Yamato to give you company, don't worry."
-menu:
+menu: #Decides who hangs out with Rina
     "I wasn't worried, but thanks":
         jump Chapter2_Choice1_a
     "Why don't you keep me company instead?":
@@ -807,7 +810,7 @@ label Chapter2_Choice1_c:
     "Right. She somehow forgot Amadeus was one of Asmodeus' children. A shiver ran down her spine. All that flirting, how honest had he really been?"
     K.c "I'll send Yamato in, be good. Or I'll tear out a few more feathers."
     jump Yamato_Hangout_Chapter2
-label Yamato_Hangout_Chapter2:
+label Yamato_Hangout_Chapter2: #What it says on the tin
     hide kuro 
     "Kuro left, leaving her trembling against the wall. Hopefully this wouldn't be too traumatising... She barely knew Yamato, was he capable of harm? He seemed disgusted by Kuro's behaviour, after all..."
     show yamato at right
@@ -898,7 +901,7 @@ label Yamato_Hangout_Chapter2:
     "But how was she meant to feel about this? He was still Beelzebub's descendent at the end of the day."
     $ yamato_hangout1 = True
     jump Chapter2_Scene5
-label Kuro_Hangout_Chapter2:
+label Kuro_Hangout_Chapter2: #What it says on the tin
     "Time passed."
     "Even with the aid of the candlelight, the darkness of the cell persisted in trying to suffocate her. That wasn't possible, her lungs were for show not function, she reminded herself. But that didn't stop the lightheaded sensation as she gasped." 
     "Her wing was still throbbing from Kuro's forceful removal of her feather. Why did she invite him to come back? She could be losing herself in her dreams right now, waiting in eerie silence for a response, anything but waiting for {b}him{/b} to return."
@@ -981,7 +984,7 @@ label Kuro_Hangout_Chapter2:
     "Her consciousness drifted away to Dreamland. More than anything, she just wanted to be back in the clinic again."
     $ kuro_hangout1 = True
     jump Chapter2_Scene5
-label Chapter2_Scene5:
+label Chapter2_Scene5: #Rina is rescued
     scene cell with fade
     show rina at left
     "Her slumber didn't last long, the vision of Heaven slipping away with the sensation of something cold jerking her awake. For a moment, the white walls of the clinic overlapped with the cell's stone walls, before her mind caught up on her current situation."
@@ -1067,7 +1070,8 @@ label Chapter2_Scene5:
     "What a terrifying ordeal she had been caught up in, but at least she was back in her safe place. However, her mind drifted back to the three dukes. She had barely survived two, the third was softer but could that be trusted?"
     "No, that didn't matter anymore. As long as she was home, the darkness couldn't hurt her."
     jump Chapter3_Scene1
-label Chapter3_Scene1:
+
+label Chapter3_Scene1: #Clinic scene
     scene clinic with fade
     "Seven days passed by without incident. Seven days of sitting in the clinic, watching the amount of paperwork on Raphael's desk rise and fall. Seven days of impromptu visits from her fellow soldiers, including a 'Get Well' cake and a punch in the forearm, both from Ariel."
     show rina at left
@@ -1121,7 +1125,7 @@ label Chapter3_Scene1:
     "Did this count as blackmail? She let out a shaky sigh and folded the document, slipping it inside her dress. She hoped this wouldn't upset him, but she couldn't stay here any longer."
     "She wanted to go back to the Alter World."
     jump Chapter3_Scene2
-label Chapter3_Scene2:
+label Chapter3_Scene2: #Rina and Raphael heart to heart
     scene lake with fade
     "Heaven had beautiful scenery outside the home of the angels."
     "Bodies of water were not places she naturally gravitated towards, barring the hot springs. However, even the most fiery angels could not deny the marvel of a gentle shimmering lake. There was something wonderful about natural beauty residing in the kingdom of God."
@@ -1193,7 +1197,7 @@ label Chapter3_Scene2_Continued:
     "That was code for 'bullying the scapegoat archdemon'. She covered her mouth, but it was too late, he could see her grinning like a jester."
     ri.c "I can't wait."
     jump Chapter3_Scene3
-label Chapter3_Scene3:
+label Chapter3_Scene3: #Rina returns to the Alter World
     scene heaven with fade
     show rina at left
     "The next day, Rina found herself by Heaven's gate. With her paperwork signed off, the world once again hers to explore. There were no missions in wait, but her freedom wasn't caged."
@@ -1221,6 +1225,7 @@ label Chapter3_Scene3:
     Ri.c "I should have brought a picnic... No, I didn't know I would end up here. I was expecting a desert, really..."
     "When she got back though, she would ask Soleil for some apple pie. Lumia's wife was no warrior, but she was easily bribed by shiny weapons."
     "Her brow raised as she looked around her once more, paying more attention to her lefts and rights. ... Were there walls there too? They were far more distant than the ones ahead of her, though. Who had walled off this section of the Alter World?"
+label Chapter3_Scene4: #Rina enters Amadeus' territory
     scene ama territory with fade
     show rina at left
     "The terrain didn't shift as she approached the walls ahead of her, instead the land within seemed built into the existing landscape. She wasn't being transported to another pocket of the world, instead this particular pocket seemed grander than the others. Behind the gate she could see people walking on paved roads, not a town but a settlement nonetheless." 
@@ -1260,6 +1265,288 @@ label Chapter3_Scene3:
     "Amadeus chuckled, his expression far too peaceful for the murderous aura she could feel emitting from him. It was only making that nausea worse."
     A.c "Nah, I'm going to take down any intruders who dare come my way. I can smell one right now."
     "He looked her way and she suppressed a squeak, hiding around the corner. How did he- No, it was too late to wonder, she had to get out of here!"
-    
+    hide cato
+    hide amadeus
+    "Her feet slammed the ground, her wings shooting out to give herself a speed boost. It didn't matter trying to stay discrete when he could follow her scent, she had to go for it. She had to make it back to that flowery paradise."
+    "Servants gawked at her from out of the mansion's windows but did not attempt to stop her, there was no point. Their master had already painted a target on her back."
+    "Leaving the walls did not grant her freedom, the wind was carrying a floral blizzard towards her. Shouldn't he be worried about Kuro's forces? Why was he chasing one random angel?!"
+    "Barking reached her ears and she mumbled a quiet curse, changing her direction to dive through the bushes. She couldn't afford being caught in the cross-fire, she was already in danger."
+    "What was the quickest way to the meadow, now? Her thoughts cut off as something glimmering shot past her, catching her wing and making her hiss as she toppled forward. Her knee caught the ground as she caught sight of the object now lying before her."
+    Ri.c "D-Did you really have to {b}throw{/b} a knife at me?!"
+    show amadeus 
+    "She heard his chuckle behind her then he was in front of her, his wings casting a shadow over her. His expression was quietly cocky, coming closer as he leaned forward to taunt her."
+    A.c "That was easy, I thought you'd be faster. Guess still having four wings gives me an advantage, eh?"
+    "If only his wings had shrivelled away like the dying leaves they resembled. She attempted to push herself up only for the strength to leave her muscles upon feeling an overwhelmingly warm palm on her cheek."
+    "At first her pulse accelerated, wondering why his temperature was suddenly higher than her own as a fire angel, then she realised her strength was gradually slipping. It was seeping out of the wound to her wing."
+    Ri.c "I-Isn't Kuro on his way? Why did you have to come after me?"
+    "His other hand retrieved the knife, his smile far too {b}sweet{/b} as it came closer to her face. There was something carved into the blade. Her eyes widened as she deciphered it."
+    Ri.c "Y-You actually {i}did{/i} carve my name into it."
+    A.c "I make do on my promises. I didn't expect to see you again so soon, though. I haven't even thought of what I want to do to you."
+    Ri.c "Then why don't you let me go and come back for me when you've decided?"
+    "He laughed, she flinched then cried as the blade cut into her jaw. It was only light, yet with the existing slice to her wing, her energy was just draining quicker."
+    A.c "Where's the fun in that? I like seeing angels cry."
+    "If she didn't act soon, she would completely lose all her power. She had to make a move now! She squeezed her eyes shut then reached her hands out, they pushed into his chest and lingered."
+    A.c "What are you doing?"
+    Ri.c "Two can play at that game!" 
+    "She channeled the remaining magic from her wings and fired it directly into him, heat exploding through the air. She didn't spare a glance at him to see if she had done more than faze him, darting ahead."
+    hide amadeus
+    "The amount of blood dripping from her was non-lethal, but it made her thankful vampires did not typically call the Alter World their home. Her next concern would be the hounds if they hadn't been charging towards Amadeus' territory."
+    "The moment she got home, she could collapse and find herself at home in the clinic. But she had to survive first."
+    "Her eyes rested on the towering flowers, however their scent was mixed with that distinctive apple aroma. How far away had the portal been from here? She squinted however couldn't see it. Amadeus was already on her trail again, all she could do was hope her new head start saved her."
+    A.c "Not so fast!" 
+    "She sensed the petals spiralling towards her, however she couldn't outrun them, shrieking as thousands of shallow cuts plagued her. She was almost safe, but with salvation out of her sight her body only grew colder. Her magic wouldn't be able to defend her any longer."
+    "???" "Rina, over here!"
+    "The voice nearly stopped her in her tracks, it wasn't particularly familiar yet she swore she had heard it before. But which direction was it coming from? It sounded like it was ahead of her, but no one was in sight."
+    "That cursed knife flung past her again and vanished, her eyes widening. There it was! She threw herself in with the last of her strength, collapsing on the other side."
+label Chapter3_Scene5: #Rina is saved by Kuro and Yamato
+    scene wasteland with fade
+    show rina at left
+    "The gentle yet dangerous air changed into something far colder, her body involuntarily shivering as she regained consciousness. There was a gentle hand on her however, one that told her she was safe in this dead land."
+    Y.c "Are you okay?"
+    show yamato 
+    "She opened her eyes, her head spinning but her vision soon clearing. There was a face she hadn't seen in a week, soft eyes broadcasting more compassion than she had ever seen from a demon."
+    Ri.c "Y-Yamato...? Did you save me?"
+    "His expression was quite anxious as he nodded, his smile sheepish just like the way he rubbed his neck. His draconic wings were in full view, yet Rina couldn't help but see him as an angel in this moment."
+    Y.c "Kuro told me not to bother, but I didn't want to just let Amadeus have his way."
+    "Rina's spirit was still aching, however with a quick check over she realised her injuries had been patched up. It was no healing magic, but her own magic could no longer seep out."
+    Ri.c "T-Thanks... I thought I was about to meet my maker."
+    "Yamato tilted his head, his face puzzled. After all that, it was nice to see something so innocent."
+    Y.c "Isn't God your maker? I thought you angels saw him every day."
+    "She giggled, wincing as the gesture aggravated her bandaged wounds."
+    Ri.c "O-Oh, do you think I'm that lucky? I'm ah... Not able to see Him. Only Metatron is able to converse with our Creator. Even Lord Raphael tells me he's incapable of perceiving God."
+    Y.c "Oh, I see!"
+    "His eyes were shining with the purest form of curiosity. Just learning that simple fact had marveled him, it seemed. It was endearing to see it after... All that."
+    Y.c "Even the archangels can't see him, I get why they say he's omnipotent."
+    "He tilted his head, frowning."
+    Y.c "Or is it omnipresent? Omniscient? I'm not entirely sure which 'omni' is the correct term here."
+    "She covered her mouth, but it did not stop her laughing more. Her body hated it, yet it was wonderful for her mood."
+    Ri.c "I think it's omnipresent, we can't see Him because He's everywhere."
+    "She wasn't omnipresent herself so she looked around at her surroundings. From a harsh temperature she thought they were in the middle of nowhere, but in fact they had a roof over their head. Glancing behind her, she realised they were under a canopy attached to a mansion." 
+    "Catching sight of the snow covered surrounding trees, her pulse dropped."
+    "This was Kuro's mansion in the Alter World, where she had once fought with her squad before Amadeus had attempted to abduct her."
+    Ri.c "We're in Kuro's territory... W-Where is he?"
+    Y.c "He's still in Amadeus' territory, I believe. He was on his way to brawl with him before we found you getting chased by him."
+    "Yamato let out a nervous sounding chuckle."
+    Y.c "Kuro was not happy that you had Amadeus' attention, but I told him if we let him kill you he'd just end up with a holy weapon." 
+    "Her enchanted sword was against demons, not fallen angels, but she wouldn't correct him. It was the thing that had saved her. She shivered regardless."
+    Ri.c "I see... He's not going to harm me when he gets back here, is he?" 
+    Y.c "No, he's still a little rattled by what happened the last time he held you captive."
+    "Yamato averted his eyes, he looked frightened himself."
+    Y.c "We really thought Archangel Raphael would smite us both where we stood. Kuro's not foolish enough to provoke him again."
+    "Rina let out a sigh. Good, she was truly safe here then. Her magic was still low, she wasn't ready to attempt to go home yet."
+    Ri.c "That's a relief. Could you two tell Amadeus about that? He's terrifying, I thought he was going to tear my throat out."
+    Y.c "About that... We told him that you were under Raphael's protection, but he doesn't seem to care. I think he would rather harm you so he could challenge Raphael himself."
+    Ri.c "..."
+    "She looked down at her shaking fists as they rested in her lap."
+    Ri.c "No offence to him but... No, all of the offence. Lord Raphael would turn him into dust."
+    Y.c "We told him that too, but he told us that he could take him."
+    "Amadeus wasn't just murderous. He was delusional too. She gulped, her quivering wings drooping forward. How safe from Amadeus {b}was{/b} she here? What would stop him barging back into Kuro's territory?"
+    Ri.c "He doesn't know I'm here, does he?" 
+    Y.c "I'm not sure. But you're safe here. Kuro has a secret weapon hiding in the mansion."
+    "She raised her brow and was about to ask before the chills increased and she hugged herself, looking over at the gate. Kuro was back and the mere sight of him nearly made her retch."
+    show kuro at slightright
+    "Kuro was indeed injured, but she couldn't tell exactly how much of the blood coating his clothing, skin and hair belonged to him. It seemed far way too much blood for even his giant, broad body. It had even soiled the patch over his eye, not a trace of white left."
+    Ri.c "Who- Whose blood is that?"
+    K.c "I lost track. I thought you were sending her home after you bandaged her up, Yamato."
+    "Yamato clasped his hands, his smile both embarrassed and eager."
+    Y.c "Sorry, I got distracted. We had a lot of interesting questions to ask each other! Did you know the angels can't see God either, Kuro?"
+    K.c "I was never interested in knowing what the elderly king up there looked like, but thank you. You look like you're going to urinate yourself, angel."
+    "Her face flushed and she swiftly shook her head, clamping her hand over her nose as he got closer."
+    Ri.c "Angels don't have bladders. Do you have one?"
+    "Kuro snorted, however he did not shake his head."
+    K.c "It's a mortal flaw of being descended from a human bloodline, I'm afraid. I don't mark my territory the same way a beast would, however."
+    "Good to know. She was never interested in knowing that particular fact either, but it told her he wasn't completely feral."
+    Ri.c "Well, erm, I would love to leave now, but if I leave as I am right now, I'll be a sitting duck for every Tom, Dick and Harry in the Alter World. I don't suppose one of you could contact Heaven for me?"
+    Y.c "I uh don't think there's any demons called Harry around here."
+    K.c "I don't think we'd need to wait long for one of your own to fly down here and pick you up."
+    "His posture remained standoffish, however his gestures were awkward as he averted his gaze to the gate."
+    K.c "As long as we don't string you up again, hopefully it won't be with a ruckus this time. I'll send a messenger to your boyfriend, regardless."
+    "Rina tilted her head, heat rising to her face before she could determine quite why. Then as it hit, her tongue tied for a moment. When she regained control, her voice cracked."
+    Ri.c "... Who are you talking about?"
+    "Kuro rolled his eye."
+    K.c "Saint Nicholas. Who do you {i}think{/i} I'm talking about? Archangel Raphael."
+    "This demon had a strange sense of wit. The accusation sent strange feelings through her."
+menu:
+    "H-He's just my doctor, nothing more!":
+        jump Chapter3_Choice1_a
+    "You have a strange idea of romance. He's my doctor.":
+        jump Chapter3_Choice1_b
+    "Is this your way of asking if I'm single?":
+        jump Chapter3_Choice1_c
+label Chapter3_Choice1_a:
+    K.c "You reek of denial."
+    Ri.c "And you reek of blood! We're- We're not like that."
+    "Even if she wanted to be, why would he want it? Raphael had saved her so much he perhaps saw her as a helpless child. Just thinking about it filled her with unease."
+    Ri.c "He'll probably come and save me anyway, just to tell me off for wandering out on my own again... It's not the first time I've stupidly endangered myself."
+    K.c "I gather there's a story there you don't want to tell us."
+    "No, she was not ready to breathe a word about what their progenitor had done to her. There was a phantom pain where her second pair of wings once grew."
+    Ri.c "They'll realise what I've done soon enough, I-I probably won't have to wait long. I just hope it is Raphael and not one of my friends. Some of them are the 'fight first ask questions later' type."
+    "Yamato nervously laughed, glancing at Kuro. Kuro remained stone-faced."
+    Y.c "That reminds me of someone."
+    K.c "Shut it."
+    jump Chapter3_Choice1_continued
+label Chapter3_Choice1_b:
+    K.c "I just figured an archangel coming down for one little stray was a bit odd. If it's not romance, what else is it?"
+    Ri.c "He feels responsible for me, that's all... I've been hospitalised more often than anyone in my squad, I'm surprised I haven't been banned from leaving Heaven altogether."
+    K.c "Quite comfortable admitting that, aren't you?"
+    "She giggled, though the gesture was more to ease herself. The cold air was starting to feel oppressive."
+    Ri.c "I've embarrassed myself enough, haven't I? You two already saw I could hardly do anything against Amadeus."
+    K.c "You're quite the weak soldier."
+    "She glared at him and he cleared his throat."
+    K.c "But I don't think this is a fair comparison, Amadeus is a duke like us. He's been a duke longer than either of us have been alive."
+    "Was this his way of consoling her? She found her next laugh came a bit more naturally."
+    Ri.c "That makes me feel better about myself."
+    jump Chapter3_Choice1_continued
+label Chapter3_Choice1_c:
+    "Kuro stared at her. For a moment she thought he hadn't heard her, but Yamato's wide gaze in his direction frightened her."
+    K.c "..."
+    "Finally, the penny dropped, but his reaction was not what she expected. Instead his pale face flushed the most delicate shade of pink, his cold eyes drifting away."
+    K.c "Are you flirting with me?"
+    Ri.c "Are {b}you{/b} flirting with me? I don't know why you think an archangel would date me."
+    K.c "W-Why do you think? I've never seen an archangel swoop down to rescue a lesser angel."
+    "She raised an eyebrow. Yamato's expression was still warning her, but somehow she felt a strange sense of security. Just as he said, Kuro feared Raphael's wrath."
+    Ri.c "Have you never seen Uriel rescue one of our soldiers? It's rare, but it's happened before... Usually when its an archdemon feeling particularly mean."
+    "She sighed."
+    Ri.c "We had to rescue our friend Lumia on his wedding day, because he picked a fight with Mephistopheles. I'm still surprised he lived long enough for Commander Uriel to save him."
+    K.c "I've {i}heard{/i} of it, but I think you were the first angel I abducted. Usually my dungeon is for other bastard dukes' servants and traitors."
+    "A shiver ran down her spine. Should she be honoured?"
+    jump Chapter3_Choice1_continued
+label Chapter3_Choice1_continued:
+    K.c "Right... Ignoring all that..."
+    "He spoke in a tone that suggested he was struggling to ignore that, but he was effective in pushing on the conversation regardless."
+    K.c "I guess we should arrange for you to go home, if someone doesn't swoop down to retrieve you. I would rather Raphael didn't find my Alter World home as well."
+    "At least this one was cooler than his mansion in Hell. She wondered how much it differed inside, however."
+    Ri.c "Can I wait inside?" 
+    K.c "You don't want to. The hounds are still restless."
+    "Right. She shuddered. That was for the best. Well, she certainly didn't want to end up in this situation again... But she couldn't write off the Alter World entirely, could she? That would be a lot of missed missions."
+    Ri.c "Out of curiosity... If I run into Amadeus again... What's the best way to handle it?"
+    Y.c "Run."
+    Ri.c "B-Besides running, you saw he was faster than me, didn't you?!"
+    K.c "You could always try sex appeal."
+    "Her face exploded with warmth."
+    Ri.c "... Excuse me?"
+    K.c "Just joking. I don't think he's into flat little girls." 
+    Ri.c "I've been an adult longer than your clan has existed, demon!"
+    Y.c "That's not difficult..."
+    "Yamato scratched his cheek. He looked uncomfortable with the whole thing."
+    Y.c "Our ancestor Abel was only cursed back in 1000 AD. How much do you know about that, Rina?"
+    "She rested her arms over her abdomen. She never understood why she felt nausea without a stomach, but it was trying to take her under. The answer to that should be straightforward."
+    "'I know as much as the next angel'."
+    "But that was a lie. Her biggest regret was not being there to prevent the catalyst of that blasted curse."
+    R.c "I know how it happened. But I don't know much about his descendents. You two are the first I've met."
+    K.c "I'm not too surprised, our clan is quite divided. Some of his descendents are determined to live like any other human. But that's neither here or there."
+    "His expression shifted to something more uncomfortable, she cocked her head as she realised why. Within a second, there was now a scroll and quill in his hands."
+    Ri.c "Are you going to send a message to Heaven?"
+    K.c "That's what I'm planning to do. I don't think Archangel Raphael will be happy to hear from me again, though."
+menu: 
+    "I'll tell him you two have been protecting me, go ahead. I'll hang with Yamato for now.":
+        jump Yamato_Hangout_2
+    "Why don't you let Yamato write it? He has more tact than you.":
+        jump Kuro_Hangout_2
+label Yamato_Hangout_2:
+    K.c "I'll go write this inside, then. Nothing to lean on here."
+    Y.c "Never let Kuro write without a table, it will be unreadable."
+    "Kuro shot him a glare that seemed more exhausted than anything before stomping off, leaving the two to remain under the canopy."
+    hide kuro
+    Ri.c "I can't thank you enough, Yamato. I can't {i}bleed out{/i} but..."
+    "She exhaled, checking her bandages. All those tiny cuts Amadeus' petals had left on her, the pain was unnoticeable but her lost strength wasn't."
+    Ri.c "If we get too injured, our magic tends to just... Bleed out of us. It takes a while to get it back."
+    Y.c "How long, exactly?"
+    "Her wings moved to form a blanket around herself. The external cold wasn't as harsh as that now inside her."
+    Ri.c "It's hard to say. Sometimes it can take a week, sometimes longer. If it's too bad, we'll just never recover to full strength."
+    "Yamato's brow furrowed, his expression one of anxious sympathy."
+    Y.c "Is that why you only have two wings?"
+    Ri.c "It's, well, it's the other way around there. An angel's wings hold a good amount of our power, once we lose a wing we'll never get that portion of our power back. So if Kuro ever wants to cripple Amadeus, just tell him to aim for the wings."
+    "He averted his eyes, opening and closing his mouth as he searched for a response. That was a heavy thing to drop on him, why did she do it? She sighed. At least she didn't tell him {b}why{/b} she was missing that pair."
+    Y.c "I-I... I'm really sorry for asking. If it makes you feel better, I think you're still stronger than me."
+    "She giggled, a wave of exhaustion crashing over her."
+    Ri.c "I doubt that, honestly. You're training to be a duke, aren't you? You have to have a good amount of power already to even qualify for that."
+    "He rubbed his neck, his cheeks flushing."
+    Y.c "It's just because of my family. If I wasn't a Kurona, I'd be a regular old demon. I think you would call that nepotism."
+    "Ah. Rina wracked her brain. Did Heaven have any nepotism? Three of the archangels were siblings, but there were no children to inherit their roles. Archangels hardly had time to start a family."
+    Ri.c "I mean... Do you want to be a duke? You seem far too kind to be one."
+    "His face flushed and he grinned."
+    Y.c "You think so? Thanks. I'm not entirely happy with Hell's politics, but Father would want me to make a difference. He always thought the dukes were a bit tyrannical."
+    Ri.c "After seeing Amadeus, I believe you... His servants were constantly shaking. Is he that scary to them too?"
+    Y.c "I'm not sure what he's like in private... But he's, erm... Quite temperamental in public. You can {i}tell{/i} he used to be an angel."
+    "As soon as she saw those wings, it had been clear in her head. Yet his face had been one of faux purity from the start... A shiver danced down her spine. She couldn't believe she had fallen for his act."
+    Ri.c "What did he get cast down for, being violent or being perverse?"
+    "Yamato's face twisted."
+    Y.c "I would rather not know, I heard he was just barely still an adolescent when he ended up here. He's {i}thousands{/i} of years older than us."
+    "Did he fall during the war in Heaven? Or was he younger than that? Her brow furrowed as she mused that. He didn't act older than her, that was for sure."
+    Ri.c "And I guess I'm thousands of years older than you, too. How exactly do you demons age? How long exactly have you been an adult for?"
+    "He tilted his head, frowning."
+    Y.c "I've been an adult longer than I've been a child, but I don't understand how we age either. I think we age into adults at the same rate as humans do but slow down from there."
+    Ri.c "That makes sense..."
+    "It did not, but she pretended she understood anyway."
+    Ri.c "I've been an adult longer than I've been a child too. But I don't remember how long that took. I was still a teenager when the great flood came around."
+    "Yamato's eyes lit up with the same glimmer she had seen earlier when their Creator had come into the conversation."
+    Y.c "O-Oh, we definitely weren't around for that. Do you remember that? What was it like, was it an actual massive flood?"
+    Ri.c "Not as much as the stories exaggerate it, it was less of a literal flood and more of a purge. The rising tides were just a consequence of the divine punishment the Grigori and nephilim received."
+    "Yamato shuffled on the spot, a motion she thought was of discomfort until he stood up and placed something on the bench where he had once sat, leaning over."
+    "He had pulled out a scroll and started recording her explanation."
+    Y.c "The great flood wasn't a flood, it was an act of holy wrath... What did the nephilim do to deserve it, though? They didn't ask to be born."
+    "Her brow knitted together as she mused it over. She had been curious too when it happened, even the archangels returned disturbed from the purge. However, knowing how many of those nephilim were now archdemons, it was for the best."
+    Ri.c "No, but angels and humans were never meant to mix. Many of those nephilim were born with deformities or killed their mother during birth, it's for the best they were regulated. Especially uh... Knowing how the survivors ended up."
+    "She scratched her neck, exhaling. Asmodeus was one of those few survivors. Because of him, they had {b}many{/b} problems now."
+    "Yamato continued scribbling, but he looked a bit disturbed himself now."
+    Y.c "I understand why it might have been for the best. Are nephilim possible nowadays? I haven't heard of another outbreak happening before."
+    Ri.c "No, humans and angels are now incompatible. I'm not entirely sure how, I don't remember my DNA being rewritten at any point... Angels still fall for humans, but there's no risk of pregnancy now. So the only sin now is forsaking Heaven to be mortal, I suppose."
+    "That nausea crept back but she buried it, clenching her fists. Why anyone would do such a thing, she had no idea. Every angel who had defected for a human had a soulmate. Why did they throw divine happiness away for an affair with a mortal?"
+    Y.c "Rina.... This doesn't sound like something you're impartial to, yourself."
+    "Did it really show so obviously? She closed her eyes and exhaled."
+menu:
+    "Some angels just really love the taste of forbidden fruit, I suppose.":
+        jump Yamato_Hangout_2_Choice1a
+    "I've never pined for a human before, if that's what you're suggesting.":
+        jump Yamato_Hangout_2_Choice1b
+    "I don't like what you're suggesting.":
+        jump Yamato_Hangout_2_Choice1c
+label Yamato_Hangout_2_Choice1a:
+    "Yamato cocked his brow however instead of pushing, he lowered his gaze. His voice was barely a whisper."
+    Y.c "I guess even angels crave what they can't have, sometimes. It's less scandalous for a demon to fall for a human, but desertion is still treated seriously here, too."
+    Ri.c "If a demon wants a human, that's just natural, isn't it? I guess some demons miss being human. Or want to know what it's like..."
+    "She shook her head, scowling."
+    Ri.c "But angels and humans are nothing alike. All we share is a body type. In the time it takes for a human to grow old, we stay the same. It's foolish to throw everything away when it'll be over in the blink of an eye."
+    Y.c "You're quite opinionated about that, aren't you?"
+    "She watched him, his demeanour was rather withdrawn now. Did he really know nothing about love between the eternal and mortals?"
+    Y.c "I... I can tell this topic upsets you. Maybe we should move on from this."
+    "He said that, but he seemed at a loss of how to continue the conversation, she watched his attention return to the mansion. She could hear footsteps, Kuro was already returning. Somehow, she could picture him using the first wall he spotted to lean on and write."
+    "Her tongue wouldn't cooperate, she didn't know how to push on either. It wasn't Yamato's fault that this topic was such a sore spot, however her ego felt bruised regardless."
+    "She hung her head and waited."
+    "She would be home soon." 
+    return
+label Yamato_Hangout_2_Choice1b:
+    "Yamato waved his hands around, a bit more flustered than panicked."
+    Y.c "O-Oh, I didn't mean to suggest that at all. You just seem... Passionate. I suppose you would have seen all the grigori ditch for humans, though... You weren't friends with any of them, were you?"
+    "She shook her head."
+    Ri.c "I wasn't particularly familiar with any of them, they were mostly older than me. Heaven doesn't look kindly on their sins, though. They thought with their..."
+    "Her face flushed, she couldn't bring herself to say the word."
+    Ri.c "They were {i}men{/i} who couldn't resist a beautiful woman. And their lust got those women killed... They had soulmates, they didn't need to throw it all away for an affair."
+    Y.c "I guess not, but some think more with their bodies than their heads. I thought some of them {i}married{/i} their human partners, though. Azazel used to have a human wife."
+    "And she didn't live long. She was one of the few who survived the horror of birth... But she had died defending their abomination. Nausea and dizziness built up in Rina."
+    "This was not a kind subject."
+    Ri.c "Some did, but that didn't make it better. They... They didn't have to die."
+    "She felt Yamato's gaze, but she couldn't bring herself to look back. How did she let the conversation turn to this?"
+    Y.c "... You don't look so well. We- We don't have to keep talking."
+    "Footsteps echoed behind them. The silence wouldn't last much longer, but she wouldn't be filling it."
+    "All she wanted right now was to go home."
+    return
+label Yamato_Hangout2_Choice1c:
+    "Yamato waved his hands in front of him, his eyes wide and face a little red."
+    Y.c "I-I wasn't suggesting anything! I just... I figured it was a delicate subject for you angels. Grigori used to be one of the most elite squads, didn't they? I-I was wondering if you ever knew them."
+    Ri.c "Not really, they were older than me. The other soldiers looked up to them... But they weren't quite the same as us. Their job was to watch humans... Not..."
+    "What term did she use? Just thinking about it flushed her with prickly heat."
+    Ri.c "None of it was meant to happen. They weren't supposed to make nephilim, they weren't meant to teach humans how to fight each other. They were some of our best... And they threw it all away."
+    Y.c "It all sounds stupid... But I guess love {b}is{/b} stupid."
+    "She laughed. It wasn't even funny, yet the tension had to escape."
+    Ri.c "I can't believe it was love. They mated with those women and let them die because our species were never meant to mix. What did they think would happen? An angel carries so much more power than a human... It's a miracle those women lived until birth."
+    "He grimaced. It looked like he had given up transcribing this matter."
+    Y.c "It all sounds so awful. You- You really do speak like this affects you, Rina."
+    "He didn't know the half of it, but she couldn't voice it. She took a shaky breath, but it only brought nausea."
+    "If it wasn't the grigori, it would have been someone else. Some perverse traitor would have introduced the idea of interspecies 'romance'."
+    "The topic broke down into silence, one she was grateful for. Kuro would break it soon, then soon she would be home."
+    "She could at least pretend to forget about it all."
+    return
 
-
+label Kuro_Hangout_2:
