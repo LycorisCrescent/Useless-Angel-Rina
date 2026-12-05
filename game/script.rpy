@@ -58,6 +58,7 @@ label start:
     default Kuro_Hangout1 = False #sets if choose to hangout with Kuro in Chapter 2
     default SFW_Mode = True #changes content to be cleaner, does not change the darker tone
     default rescuer = "Yamato" #sets who rescues Rina in Chapter 4
+    default Amadeus_Intimacy_Unlocked = False # sets if Rina catches Amadeus' attention in Chapter 4
 
 label Chapter1_Scene1: #intro scene with Raphael
     scene clinic
@@ -1367,7 +1368,7 @@ label Chapter3_Scene5: #Rina is saved by Kuro and Yamato
     "Kuro rolled his eye."
     K.c "Saint Nicholas. Who do you {i}think{/i} I'm talking about? Archangel Raphael."
     "This demon had a strange sense of wit. The accusation sent strange feelings through her."
-menu:
+menu: #different flavours of Rina's existing interests, allows players to play up or downplay them
     "H-He's just my doctor, nothing more!":
         jump Chapter3_Choice1_a
     "You have a strange idea of romance. He's my doctor.":
@@ -1439,7 +1440,7 @@ label Chapter3_Choice1_continued:
     "His expression shifted to something more uncomfortable, she cocked her head as she realised why. Within a second, there was now a scroll and quill in his hands."
     Ri.c "Are you going to send a message to Heaven?"
     K.c "That's what I'm planning to do. I don't think Archangel Raphael will be happy to hear from me again, though."
-menu: 
+menu: #determines the next solo scene
     "I'll tell him you two have been protecting me, go ahead. I'll hang with Yamato for now.":
         jump Yamato_Hangout_2
     "Why don't you let Yamato write it? He has more tact than you.":
@@ -1516,7 +1517,7 @@ label Yamato_Hangout_2_Choice1a:
     "Her tongue wouldn't cooperate, she didn't know how to push on either. It wasn't Yamato's fault that this topic was such a sore spot, however her ego felt bruised regardless."
     "She hung her head and waited."
     "She would be home soon." 
-    return
+    jump Chapter4Scene1
 label Yamato_Hangout_2_Choice1b:
     "Yamato waved his hands around, a bit more flustered than panicked."
     Y.c "O-Oh, I didn't mean to suggest that at all. You just seem... Passionate. I suppose you would have seen all the grigori ditch for humans, though... You weren't friends with any of them, were you?"
@@ -1532,7 +1533,7 @@ label Yamato_Hangout_2_Choice1b:
     Y.c "... You don't look so well. We- We don't have to keep talking."
     "Footsteps echoed behind them. The silence wouldn't last much longer, but she wouldn't be filling it."
     "All she wanted right now was to go home."
-    return
+    jump Chapter4Scene1
 label Yamato_Hangout2_Choice1c:
     "Yamato waved his hands in front of him, his eyes wide and face a little red."
     Y.c "I-I wasn't suggesting anything! I just... I figured it was a delicate subject for you angels. Grigori used to be one of the most elite squads, didn't they? I-I was wondering if you ever knew them."
@@ -1548,7 +1549,7 @@ label Yamato_Hangout2_Choice1c:
     "If it wasn't the grigori, it would have been someone else. Some perverse traitor would have introduced the idea of interspecies 'romance'."
     "The topic broke down into silence, one she was grateful for. Kuro would break it soon, then soon she would be home."
     "She could at least pretend to forget about it all."
-    return
+    jump Chapter4Scene1
 
 label Kuro_Hangout_2:
     "Kuro fixed her with a cold glare, his voice a low growl."
@@ -1616,7 +1617,7 @@ label Kuro_Hangout2_Choice1a:
     "Hopefully Amadeus wouldn't try to kill her a third time... She gulped. At least she knew what his territory looked like now, so she could try to avoid it."
     "But maybe Kuro wasn't bad company when he wasn't taking her hostage."
     $ rescuer = "Kuro"
-    return
+    jump Chapter4Scene1
 label Kuro_Hangout2_Choice1b:
     "Kuro raised his brow."
     K.c "Unfinished business? That sounds ominous. What business could you have that would keep you in Heaven's army?"
@@ -1643,7 +1644,7 @@ label Kuro_Hangout2_Choice1b:
     "Fortunately, Yamato returned just in time to save her from potentially getting another beating. Soon she would be back home. Hopefully not holed up in the clinic again for a week."
     "Raphael would tell her that Kuro's advice was awful and he was right. But she needed to grow stronger if she ever wanted to have a fighting chance."
     $ rescuer = "Kuro"
-    return
+    jump Chapter4Scene1
 label Kuro_Hangout2_Choice1c:
     K.c "... That was not the response I expected. I figured you angels had all eternity to know what you wanted to do."
     Ri.c "I guess I {i}did{/i} have plenty of time to decide, but things didn't work out. I've been a soldier even before I became an adult, my peers were soldiers so it was only natural to follow them. Anything else I ever wanted to do just doesn't matter anymore."
@@ -1673,4 +1674,197 @@ label Kuro_Hangout2_Choice1c:
     "And hopefully she wouldn't be falsely imprisoned in the clinic again. If Raphael knew what she had been saying, she would be getting the lecturing of a life time."
     "But at least for now, the company had been strangely enjoyable."
     $ rescuer = "Kuro"
-    return
+    jump Chapter4Scene1
+
+label Chapter4Scene1: #scene at both Rina's home and the clinic, sets up the next mission
+    scene home with fade
+    show rina at left
+    "Fortunately, Rina's time in the clinic was far shorter than the last time, her approval to return to work even quicker."
+    "Only a couple of days after having stepped foot into the Alter World again did she receive a scroll, informing her of their next mission."
+    "Her bed felt cold as she sat down to read the message, her wings wrapping around to warm herself up. When the clinic was practically a second home, it had been a while since she had slept here."
+    "Sometimes her friends teased her about moving into the clinic altogether, the thought flushed her with a fuzzy warmth at the memories. Raphael always had a bed for her, one that should be {b}uncomfortable{/b} but was more welcoming than her own."
+    "And she had the feeling reading through the message that she might be returning to that bed soon."
+    "They were heading out to the Alter World again. Nothing serious, just a patrol. The faeries had been complaining a little too much about the demons, so they were on eviction duty. Every devil they saw was getting sent back either to Hell or another territory in thr Alter World."
+    "At least she wouldn't be alone. Patrols were in groups of 3 and she knew exactly who was calling dibs again."
+    "A rock shot through her window and she shrieked, nearly falling off her bed as she gawked at it."
+    "???" "Oh good, you're in!"
+    show ariel 
+    show lumia at right
+    "Speak of the devil, Ariel was right outside of her house, grinning in that shark-like manner as always while Lumia stood next to him, his head in his hands."
+    "Ariel" "Morning Rina, Lord Raphael told me he had just discharged you. Are you ready to go patrolling?"
+    Ri.c "I've hardly just gotten home, give me a minute. You're excited."
+    "Ariel" "Of course I am, I'm always excited to kick demon ass."
+    "Lumia" "He dragged me along as soon as we got the message. I didn't even have time to say goodbye to Soleil and Electra."
+    "He shot him an exhausted glare as he spoke, only earning a boastful laugh from Ariel."
+    "Ariel" "We're hardly gonna be gone for the whole day. You can say hello to them when we get back instead."
+    "Hopefully that would be in one piece. Lumia got hospitalised the least out of the three of them, but it wasn't any easier. Not when he had a little girl who would wail the second she found out."
+    Ri.c "Where about in the Alter World are we patrolling? I promised Lord Raphael I would try to stay away from dukes' territories."
+    "Ariel" "That's a tall order when the bastards are constantly expanding, but we're going to be patrolling a forest. There's a faerie settlement around there that needs securing. So we'll break the teeth of any fiends that threaten them."
+    "So it hadn't been claimed by any dukes yet. But she would have to keep her guard up just in case. If she ran into any, she had to run the other direction. The three of them wouldn't stand a chance."
+    "She moved away from the window and looked around her room, furrowing her brow."
+    Ri.c "... I'm uh... Not sure where my sword is."
+    "Lumia" "Did you have it with you in the clinic?" 
+    Ri.c "Maybe. I don't know. I might have left it in the hall. Wait a moment, please."
+    "She searched her home to no avail, soon leaving with a sigh. She didn't have any spares, not when the last ended up in a serpent's jaw. It was too late notice to ask a blacksmith to tailor one for her right this second."
+    Ri.c "I think I left it at the clinic."
+    "Lumia" "Knew it. We'll wait for you at the gate. Don't take too long." 
+    "If she couldn't find her sword, she would need to borrow a weapon. One that hopefully wasn't twice her size..."
+    "She fled the scene, darting towards her destination."
+    scene clinic with fade
+    show rina at left
+    "The clinic was quiet. The apprentices and assistants hardly gave her a glance as she entered, completely unfazed by her return. There had once been whispers, but the healers had soon grown tired of gossiping about her."
+    "They were far too used to her ending up here, whether bleeding or completely unharmed as she hovered around and waited for Raphael. She glanced around the lobby then unclenched her fist, exhaling and walking up to one of them."
+    Ri.c "Uh, hey... Have you seen my sword anywhere? I think I might have left it here."
+    "Nurse" "Did you leave it in Lord Raphael's office so you had another excuse to come back here?"
+    Ri.c "O-Of course not, I was dying to get out of here again. I have a mission."
+    "Nurse" "I haven't seen or heard anything about your sword. It might still be somewhere around here, no one's handed it in."
+    "And no one would dare to steal it when they had better options. She mumbled a 'thank you' then walked down the hall, glancing through the open doors. It was a slow day, patients hardly injured but complaining anyway as they were patched up."
+    "Soon she was back in her second home but forgot to knock, being greeted by a sight that made her inner fire nearly extinguish itself out of pure dread."
+    "There was blood dripping on the floor, her eyes were forced to start there while they trembled as they travelled upwards. Lord Raphael was with a patient, one she instantly recognised by the crimson-smeared navy wings."
+    "Every inch of the silk robes was either muddied or stained, but none of that awful fluid belonged to the chief archangel."
+    show mika at slightright
+    show raphael at right
+    "What expression had she expected on Michael's pretty face? Anger? Indifference? No, the complete {b}embarrassment{/b} was far more frightening as Raphael continued to calmly reprimand them."
+    Ra.c "... One of these days, you are going to come in here missing an {i}arm{/i}, when are you going to stop being so reckless?"
+    "Michael" "I wasn't trying to be reckless. A lot of demons just ran into my spear."
+    Ra.c "Uriel told me there was 50 of them." 
+    "Michael" "I've taken down 100 at once before, don't be such a worrywart."
+    "How casually they admitted that made Rina shiver. Even the strongest angel wasn't immune from ending up in Raphael's office, on the receiving end of a lecture."
+    Ra.c "I wouldn't have to be a worrywart if you weren't just a moment ago telling me not to check you over."
+    "Raphael sighed, rubbing his temples. Rina heard the rumours that Raphael's 'default' appearance was determined the moment Michael first looked at him, however she had the feeling his hair wasn't paling back then. Rina wasn't the only one who caused him premature aging, apparently."
+    Ra.c "Michael, I know you're injured. Just let me look at the wound."
+    "Michael" "... I'm not undressing in front of the cherub."
+    "Raphael tilted his head and both of their gazes rested on Rina, prompting her to squeak."
+    Ra.c "Oh, Rina! Forgot something?" 
+    Ri.c "Y-Yeah, I think I lost my uh sword." 
+    Ra.c "I know, I put it on the bed. I knew you would come back for it."
+    "She looked over and yelped, scurrying over to the bed. There her sword was, perfectly polished and its hilt wrapped by a golden ribbon. She held it close and breathed a sigh of relief." 
+    Ri.c "Thank you." 
+    "Rina felt the heat of Michael's gaze, she squeezed closer to the bed as they scrutinised her. Even as a fire angel herself, their presence was making her sweat a little."
+    "Michael" "Isn't she one of Uriel's soldiers? Why didn't you send the sword back to her instead of waiting for her to collect it?" 
+    "Raphael chuckled, smiling radiantly."
+    Ra.c "I like to see her come and go."
+    "... Great, that statement was now burning her up more than Michael's {b}existence{/b}. Michael fixed him with a baffled stare then shook their head."
+    "Michael" "... Right, then. Let me go or I'll tell Metatron you just said that."
+    "At that, Raphael cringed."
+    Ra.c "Please don't, he does not need any more ammo for his twisted fantasies. I can't let you go without knowing you're healthy, though."
+    "Michael rolled their eyes, shooting Rina a glare. She shrieked."
+    "Michael" "Look away."
+    "Rina quickly faced the wall, her face growing hotter as she heard the rustling of clothing. Next was the sound of Raphael tapping his foot before he let out a sigh of long suffering."
+    Ra.c "I knew it. Hold still." 
+    "She kept her eyes away even as she caught the flash of healing magic. With that, she heard the sound of fabric being redressed, looking back to see Michael adjusting their sash."
+    Ra.c "Alright, we're done. Take a bath before you leave though, you're going to terrify the apprentices."
+    "Michael" "A bit late for that. I'll see you later."
+    hide mika
+    "With that, it was just the two of them again. Rina's weak legs buckled and she fell back onto the bed with a gasp."
+    Ri.c "That was scary."
+    "Raphael laughed, his amused smile was more gentle than taunting however as he helped her up."
+    Ra.c "I'm sorry about them. Mika's always in a bad mood after a mission."
+    Ri.c "Mika? ... I think if I called Prince Michael that to their face, they would break {i}my{/i} face."
+    Ra.c "They're used to it from me but yes, for your own safety I wouldn't copy me. Are you going on a mission today?"
+    "That was an easy answer, but for some reason she found it difficult to speak. She had been hospitalised twice in a row now visiting the Alter World, would he really be so happy to hear she was doing so again so soon?"
+menu: #opportunity for Raphael to be flagged for the Chapter 4 rescue scene
+    "T-That's right, I'm patrolling with my squad in the Alter World.":
+        jump Chapter4_Choice1a
+    "I'm just going to train. I don't want to keep getting hurt so much.":
+        jump Chapter4_Choice1b
+label Chapter4_Choice1a:
+    "Raphael's smile didn't fade, but it was tinted by obvious concern."
+    Ra.c "I see. Don't stray too far from your friends, alright? I would rather I don't receive another poor attempt at a ransom's note from some arrogant duke."
+    "Rina nervously giggled, rubbing her neck."
+    Ri.c "I mean... The last time, that arrogant duke granted me sanctuary... On his cousin's request."
+    Ra.c "I'm aware, I'm just worried you won't be so lucky next time. If you get injured, please call for help. Don't make me write you another exemption."
+    "An exemption against her will, but she understood. If he was the one who kept getting himself hurt, she would be quite worried too. ... Especially because she had no healing ability."
+    Ri.c "A-Alright, I promise. I won't end up back on this bed tonight."
+    "He beamed gently and patted her head."
+    Ra.c "I don't mind, just don't be bleeding out on me again."
+    $ rescuer = "Raphael"
+    jump Chapter4_Choice1_Continued
+label Chapter4_Choice1b:
+    Ra.c "Good, just don't push yourself too hard alright? I don't want you collapsing because you stabbed a mannequin for 6 hours straight again."
+    "Rina blushed, averting her eyes."
+    Ri.c "That happened once."
+    Ra.c "Twice, actually."
+    Ri.c "Okay, twice. It won't happen again. Promise."
+    "He chuckled, patting her head."
+    Ra.c "Good. I would like to see you more {i}without{/i} being unconscious."
+    jump Chapter4_Choice1_Continued
+label Chapter4_Choice1_Continued:
+    "The sound of someone clearing their throat reached her ears and she blushed as she looked over to see one of the nurses standing in the door way."
+    "Nurse" "Uh... Sorry to interrupt whatever is happening here, but we need your help, Lord Raphael. One of the apprentices just saw a patient without half their skull and now she's holed herself up in the supply closet."
+    "Rina gawked at the nurse and Raphael let out a more sheepish chuckle, brushing himself off."
+    Ra.c "I'll check on her. I'll see you later then, Rina."
+    Ri.c "A-Alright, see you later."
+    "She watched them disappear down the hallway, sitting back down on the bed to give herself a few more moments to brace herself. If she stayed here much longer, Lumia would be in a mood. But what a horrific image that was."
+    "No, she had seen worse. She had {b}felt{/} worse. Now she was just going to attend a simple patrol with her friends. As long as they were as far away from duke territory as possible, she would be safe."
+    "But what if she ran into a duke anyway? Yamato was friendly. Kuro was too intimidated by Raphael. But Amadeus had a literal knife with her name on it. What did she do against him? Even though she, Ariel and Lumia all had fire magic, that encounter would not be a pleasant one."
+    "... Didn't Kuro give her some advice? She wracked her brain, frowning. He had suggested this 'sex appeal' and insulted her body almost in the same breath. She was not appealing to any duke with this tiny body of hers."
+    "Her gaze drifted to Raphael's desk. There was a fruit bowl there. It was full of apples and oranges."
+    "Hmm..."
+menu: #whether or not Rina takes Kuro's advice and accidentally seduces Amadeus
+    "Stuff her dress with fruit to pad her chest.":
+        jump Chapter4_Choice2a
+    "No, that was a stupid idea.":
+        jump Chapter4_Choice2b
+    "Mmm... Apples...":
+        jump Chapter4_Choice2c
+label Chapter4_Choice2a:
+    "Rina took out an orange and rolled it in her hands, scrutinising it. It wouldn't make her well-endowed, but it was better than nothing."
+    "She adjusted the band of her dress to stop the bust collapsing then stuffed it, picking out another orange to do the same on the other side. Too much and it would be obvious."
+    "She plucked out one more apple and took a bite of it as she left. ... This was technically stealing, but it wasn't so bad if she gave Raphael more fruit later to make up for it, was it?"
+    $ Amadeus_Intimacy_Unlocked = True
+    jump Chapter4_Scene2
+label Chapter4_Choice2b:
+    "It was far too embarrassing and she could imagine it backfiring. What if she fell on her front and the fruit splattered? Apples would be less messy, but she was not explaining the bruises to Raphael if she did in fact get sent back here."
+    "She would just have to run for life. One day it would work out for her. Besides, it was three fire angels against one petal-dancing fallen angel. Surely it wouldn't end as miserably for her."
+    "She resisted the urge to pluck one of the apples out for a snack and left."
+    jump Chapter4_Scene2
+label Chapter4_Choice2c:
+    "Raphael wouldn't mind if she took one apple. There was no point wasting it by stuffing it in her dress, she would survive Amadeus some other way."
+    "She plucked an apple out of the bowl and took a bite of it, slipping away."
+    jump Chapter4_Scene2
+
+label Chapter4_Scene2:
+    scene Heaven with fade
+    show rina at left
+    show ariel at right
+    show lumia at slightright
+    "Ariel" "Finally you're here!"
+    if Amadeus_Intimacy_Unlocked: #Lumia is revealed to be a naughty boy
+        "Lumia" "You kept us waiting... Why's your chest bigger?"
+        Ri.c "W-Why were you looking at my chest?"
+        "Ariel" "Yeah Lumia, why {i}were{/i} you?"
+        "Ariel's wide grin was taunting, earning a flustered scowl as Lumia looked away. Suddenly, Rina felt a strange discomfort. Did she do too well a job?"
+        "Lumia" "S-Shut it, don't tell me you didn't notice either. Come on, we're off to the Alter World."
+        "Ariel" "Right, 'Boss'. Come on, Rina."
+        "Rina gulped. Did she let Soleil know about this? No, it was just a noticeable change, going from no bust to {b}some{/b} bust. This was nothing to worry about."
+        Ri.c "R-Right, let's go."
+        "They descended through the portal, weapons in hand."
+        jump Chapter4_Scene2_Continued
+    else:
+        "Lumia" "You kept us waiting. What were you doing, trying to cozy up to Lord Raphael again?"
+        Ri.c "C-Can people stop trying to define me by that? He's patched me up three times this month! And we're not even on the third week yet!"
+        "Ariel laughed, swinging his sword over his sword and striking a pose."
+        "Ariel" "Maybe you need to stop getting your ass kicked and you could spend more time fighting with us than sleeping in the hospital."
+        Ri.c "And I keep ending up in the clinic {b}because{/b} of fighting... I saw Prince Michael while I was there."
+        "She shivered, remembering the blizzard of blood."
+        Ri.c "They had 50 demons' worth of blood on them and they seemed perfectly fine... It feels like being good at fighting doesn't stop enemies coming after you."
+        "Lumia" "Of course it doesn't, half of Hell's pollution are prideful bastards stupid enough to pick fights they'll lose. Let's go."
+        "She nodded, diving after them through the portal sword in hand."
+        jump Chapter4_Scene2_Continued
+label Chapter4_Scene2_Continued:
+    scene alterworld with fade
+    show rina at left
+    show ariel at right
+    show lumia at slightright
+    "Somehow, the portal did not dump them in the middle of nowhere this time."
+    "Rina peered around their surroundings, shielding her eyes from the bright violet light raining down on them. They had certainly ended up in a forest, but not one she had ever seen before. The leaves on the trees were a deep chocolate brown and smelt like it as well, the grass underneath a creamy colour."
+    "Ariel" "Rina, you're drooling."
+    Ri.c "N-No I'm not!"
+    "Lumia" "You're making a small puddle with all that drooling."
+    "She blushed, wiping her mouth. Already, she was regretting never bringing any rations with her. They weren't {b}necessary{/b}, but gluttony was a distracting sin."
+    Ri.c "S-Shut up. Is this the place we're meant to patrol?"
+    "Ariel" "Lord Uriel mentioned nothing about it looking like a dessert, but I don't see any other soldiers keeping watch here. This might be our post, then."
+    "Now she was missing the deserts and tundras. They were far less appealing, however they wouldn't be a test of her will power. She twirled around, keeping her eyes on the horizon. Soon they landed on a strange sight in the distance. It was hard to be certain, but it looked like trees with houses built in."
+    Ri.c "I think I see our faerie settlement. Should we check on them before we wander too much?" 
+    "Ariel" "Right, they might know where the demons tend to gather. Come on."
